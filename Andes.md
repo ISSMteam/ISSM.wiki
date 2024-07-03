@@ -1,6 +1,6 @@
 ## Getting an account
 
-Go to [https://rc.dartmouth.edu/index.php/discoveryhpc/], you will need a Dartmouth NetID. If applicable, make sure you are added to the ICE DartFS Lab share and the ice Slurm account. Ask to make the ice Slurm account your default. 
+Go to [[https://rc.dartmouth.edu/index.php/discoveryhpc/]], you will need a Dartmouth NetID. If applicable, make sure you are added to the ICE DartFS Lab share and the ice Slurm account. Ask to make the ice Slurm account your default. 
 
 ## ssh configuration
 
