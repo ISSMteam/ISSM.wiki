@@ -1,8 +1,12 @@
-## Getting an account
+<details>
+
+<summary>Installing ISSM on Andes</summary>
+
+#### Getting an account
 
 Go to [[https://rc.dartmouth.edu/index.php/discoveryhpc/]], you will need a Dartmouth NetID. If applicable, make sure you are added to the ICE DartFS Lab share and the ice Slurm account. Ask to make the ice Slurm account your default. 
 
-## ssh configuration
+#### ssh configuration
 
 You can add the following lines to `~/.ssh/config` on your local machine:
 ```sh
@@ -18,7 +22,7 @@ and replace `USERNAME` by your Dartmouth NetID. Once this is done, you can ssh A
 ssh andes
 ```
 
-## Password-less ssh
+#### Password-less ssh
  
 Andes **officially** suggests using `GSSAPI` for passwordless access, see [[https://services.dartmouth.edu/TDClient/1806/Portal/KB/ArticleDet?ID=89203|here]].  
 
@@ -35,7 +39,7 @@ If you can't log in anymore (or if you get weird error messages saying that perm
 - on your computer (or totten, whichever you're using) run: `kdestroy -A`
 - Now try to ssh into discovery8 again with your password and it should work!
 
-## Environment
+#### Environment
 
 On Andes, add the following lines to `~/.bashrc`:
 ```sh
@@ -55,7 +59,7 @@ source ~/.bashrc
 ```
 or ''Log out and log back in'' to apply this change.
 
-## Installing ISSM on Andes
+#### Installing ISSM on Andes
 
 Andes will ''only'' be used to run the code, you will use your local machine for pre and post-processing, you will never use Andes's MATLAB. You can check out ISSM and install the following packages:
  - PETSc 3.21 (use the andes script, `install-3.21-andes.sh`)
@@ -89,7 +93,7 @@ To request resources for an interactive job:
 srun --nodes=1 --ntasks-per-node=16 --pty /bin/bash
 ```
 
-## Installing ISSM with CoDiPack (AD) on Andes
+#### Installing ISSM with CoDiPack (AD) on Andes
 
 You will need to install the following additional packages:
  * codipack 
@@ -123,7 +127,7 @@ export FC=mpifort
    --enable-debugging
 ```
 
-## andes_settings.m
+#### andes_settings.m
 
 You have to add a file in `$ISSM_DIR/src/m` entitled `andes_settings.m` with your personal settings on your local ism install:
 
@@ -141,7 +145,7 @@ The file sytem on Andes is called DartFS (or DarFS-hpc). Your home directory on 
 ```
 Read more here: [[https://services.dartmouth.edu/TDClient/1806/Portal/KB/ArticleDet?ID=64619]]
 
-## Running jobs on Andes 
+#### Running jobs on Andes 
 
 On Andes, you can use up to 64 cores per node. The more nodes and the longer the requested time, the more you will have to wait in the queue. So choose your settings wisely:
 
@@ -180,7 +184,7 @@ md=loadresultsfromcluster(md,'LAUNCHSTRING','JOBNAME');
 Note: in the case where `md.settings.waitonlock`>0 and you need to load manually (e.g., internet interruption), it is necessary to set `md.private.runtimename=LAUNCHSTRING;` before calling `loadresultsfromcluster`.
 
 
-## Other notes about running on Andes
+#### Other notes about running on Andes
 
 If you want to use more than one node (not recommended), the current (temporary) solution is to:
  1. start the job
@@ -209,7 +213,7 @@ If your job is in the queue for a long time, there may be several reasons for th
 ```
 This may give you access to some idle nodes, but note that your job can be stopped if a higher priority job wants your resources.
 
-== slurm ==
+#### slurm
 
 A comparison of PBS to slurm commands can be found here: http://slurm.schedmd.com/rosetta.pdf 
 
@@ -233,10 +237,11 @@ Get more information on jobs of user:
 sacct -u <username> --format=User,JobID,account,Timelimit,elapsed,ReqMem,MaxRss,ExitCode
 ```
 
-== Running jobs with GPU ==
+#### Running jobs with GPU
 Andes has 12 GPU nodes: g01-g12. To submit a job to these nodes, you will need to specify with 
 ```sh
 #SBATCH --partition gpuq
 #SBATCH --gres=gpu:1
 ```
 where `1` means to use 1 GPU.
+</details>
